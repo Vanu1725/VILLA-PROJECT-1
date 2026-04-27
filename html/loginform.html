@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanu - Login & Signup Form </title>
+<link rel="icon" href="Vanaja[1].jpg" type="image">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 350px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    color: white;
+    text-align: center;
+}
+
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.toggle label {
+    width: 50%;
+    padding: 10px;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    border-radius: 5px;
+}
+#loginTab:checked ~ .toggle label[for="loginTab"],
+#signupTab:checked ~ .toggle label[for="signupTab"] {
+    background: #00c6ff;
+}
+
+.form {
+    display: none;
+}
+
+#loginTab:checked ~ #loginForm,
+#signupTab:checked ~ #signupForm {
+    display: block;
+}
+
+.input-box {
+    margin: 15px 0;
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+}
+
+.show-pass {
+    display: flex;
+    align-items: center;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+#showLoginPass:checked ~ input {
+    -webkit-text-security: none;
+}
+#showSignupPass:checked ~ input {
+    -webkit-text-security: none;
+}
+
+.btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #00c6ff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #0072ff;
+}
+
+@media (max-width: 400px) {
+    .container {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+    <input type="radio" name="tab" id="loginTab" checked hidden>
+    <input type="radio" name="tab" id="signupTab" hidden>
+    <div class="toggle">
+        <label for="loginTab">Login</label>
+        <label for="signupTab">Signup</label>
+    </div>
+    <form id="loginForm" class="form">
+        <h2>Login</h2>
+
+    
+        <div class="input-box">
+            <input type="text" placeholder="Username" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password" required>
+            <div class="show-pass">
+                <input type="checkbox" id="showLoginPass">
+                <label for="showLoginPass">Show Password</label>
+            </div>
+        </div>
+
+        <button class="btn">Login</button>
+        <hr style="margin-top: 5px;">
+          
+    </form>
+
+    <!-- SIGNUP FORM -->
+    <form id="signupForm" class="form">
+        <h2>Signup</h2>
+
+        <div class="input-box">
+<input type="text" placeholder="Username" required>
+        </div>
+
+        <div class="input-box">
+            <input type="password" placeholder="Password" required>
+            <div class="show-pass">
+                <input type="checkbox" id="showSignupPass">
+                <label for="showSignupPass">Show Password</label>
+            </div>
+        </div>
+        <button class="btn">Signup</button>
+    </form>
+</div>
+</body>
+</html>
